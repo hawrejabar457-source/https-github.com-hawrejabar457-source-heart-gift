@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>پەتە سوورەکەی چارەنووس</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a0d24;--ink2:#7a1f3d;--crimson:#9b1239;--paper:#f6ecea;--soft:rgba(190,60,90,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#e9dcdb;overflow:hidden;font-family:"Vazirmatn","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink)}
+#app{position:relative;width:100%;max-width:440px;height:100%;margin:0 auto;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 30%,#f7eeec 0%,#efe0de 60%,#e6d2d1 100%);touch-action:none;user-select:none}
+.wm{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);text-align:center;opacity:.13;pointer-events:none;color:#d9a21b;direction:ltr}
+.wm b{display:block;font:800 64px/1 "Vazirmatn",sans-serif;letter-spacing:-1px}
+.wm span{display:block;font:800 40px/1.2 "Vazirmatn",sans-serif;direction:rtl}
+.title{position:absolute;top:0;left:50%;transform:translateX(-50%);width:80%;text-align:center;font-weight:800;font-size:19px;padding:8px 10px;background:rgba(255,255,255,.55);border-radius:0 0 14px 14px}
+.sub{position:absolute;top:50px;width:100%;text-align:center;font-size:14px;color:var(--ink2);padding:0 20px}
+.stamp{position:absolute;top:6px;left:8px;width:100px;height:100px;border:2px dashed rgba(122,31,61,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.3;color:rgba(122,31,61,.55);transform:rotate(-12deg);pointer-events:none}
+.flower{position:absolute;right:30px;bottom:50px;width:110px;opacity:.35;pointer-events:none}
+.note{position:absolute;width:120px;padding:14px 8px 10px;text-align:center;background:#f7f2ef;box-shadow:0 3px 8px rgba(0,0,0,.12);border-radius:3px}
+.note::before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:14px;transform:translateX(-50%);background:rgba(214,178,120,.55)}
+.note b{display:block;font-size:22px;font-weight:800}
+.note small{font-size:13px;color:var(--ink2)}
+#noteYou{left:9%;top:31%}
+#noteMe{right:5%;top:61%}
+#svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anchor{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--crimson);transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+#ring{position:absolute;width:80px;height:80px;border-radius:50%;border:2px dashed rgba(155,18,57,.5);transform:translate(-50%,-50%);transition:.3s}
+#ring.hot{background:rgba(214,160,40,.25);border-color:var(--crimson)}
+#handle{position:absolute;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);background:#f3dcc0;border:3px solid #d7b78e;box-shadow:0 3px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--crimson);cursor:grab;touch-action:none;z-index:5}
+#hlabel{position:absolute;transform:translateX(-50%);padding:4px 10px;background:rgba(255,255,255,.7);font-weight:800;font-size:14px;color:var(--crimson);white-space:nowrap;pointer-events:none}
+#mid{position:absolute;transform:translate(-50%,-50%);padding:14px 34px;background:rgba(250,244,240,.92);font-weight:800;font-size:22px;white-space:nowrap;opacity:0;transition:.4s;pointer-events:none;z-index:4}
+#mid i{font-style:normal;color:var(--crimson)}
+#toast{position:absolute;bottom:6px;left:60px;right:10px;padding:10px 12px;background:rgba(250,244,240,.92);font-weight:800;font-size:15px;text-align:center;color:var(--ink);z-index:6}
+#toast i{font-style:normal;color:var(--crimson)}
+#pause{position:absolute;left:14px;bottom:8px;width:52px;height:52px;border-radius:50%;border:2px solid rgba(155,18,57,.25);background:rgba(190,60,90,.12);color:var(--ink);font-size:22px;font-weight:800;z-index:9;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.hrt{position:absolute;top:-30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(var(--r))}}
+#veil{position:absolute;inset:0;background:rgba(40,20,28,.35);opacity:0;pointer-events:none;transition:.4s;z-index:10}
+#veil.on{opacity:1;pointer-events:auto}
+#letter{position:absolute;left:5.5%;right:5.5%;top:9%;bottom:9%;z-index:15;opacity:0;pointer-events:none;transform:translateY(20px) scale(.97);transition:.45s;
+ background:repeating-linear-gradient(#f7f1ee 0 31px,#e4d6d4 31px 32px);
+ clip-path:polygon(0 1.6%,4% 0,8% 1.6%,12% 0,16% 1.6%,20% 0,24% 1.6%,28% 0,32% 1.6%,36% 0,40% 1.6%,44% 0,48% 1.6%,52% 0,56% 1.6%,60% 0,64% 1.6%,68% 0,72% 1.6%,76% 0,80% 1.6%,84% 0,88% 1.6%,92% 0,96% 1.6%,100% 0,100% 98.4%,96% 100%,92% 98.4%,88% 100%,84% 98.4%,80% 100%,76% 98.4%,72% 100%,68% 98.4%,64% 100%,60% 98.4%,56% 100%,52% 98.4%,48% 100%,44% 98.4%,40% 100%,36% 98.4%,32% 100%,28% 98.4%,24% 100%,20% 98.4%,16% 100%,12% 98.4%,8% 100%,4% 98.4%,0 100%);
+ display:flex;flex-direction:column;padding:22px 16px 14px}
+#letter.on{opacity:1;pointer-events:auto;transform:none}
+.lhead{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 12px;border-bottom:1.5px dashed rgba(122,31,61,.25);font-weight:800;font-size:16px;color:var(--crimson)}
+.lhead div{display:flex;gap:10px}
+.ib{width:40px;height:40px;border:0;border-radius:6px;background:rgba(255,255,255,.7);color:var(--ink);font:800 14px "Vazirmatn",sans-serif;cursor:pointer}
+.page{flex:1;display:none;flex-direction:column;align-items:center;text-align:center;padding-top:14px;overflow:hidden}
+.page.on{display:flex;animation:pg .5s}
+@keyframes pg{from{opacity:0;transform:translateY(8px)}}
+.pic{width:min(190px,24vh);height:min(190px,24vh);padding:8px;background:#fbf8f6;box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative;flex:none;transform:rotate(-.6deg)}
+.pic::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;transform:translateX(-50%);background:rgba(214,178,120,.6)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-title{margin:14px 0 4px;font-size:20px;font-weight:800;color:#5c0b27}
+.pg-body{margin:0;font-size:14.5px;line-height:1.85;font-weight:600;color:#3a1a24}
+.pg-hl{margin:10px 0;padding:6px 12px;background:var(--soft);font-weight:800;font-size:16.5px;color:#5c0b27;width:100%}
+.nav{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:10px;margin-top:auto}
+.nb{border:0;background:rgba(255,255,255,.55);border-radius:6px;padding:12px 18px;font:800 16px "Vazirmatn",sans-serif;color:var(--crimson);cursor:pointer}
+.cnt{padding:12px 20px;background:rgba(255,255,255,.4);font-weight:800;font-size:16px;color:var(--ink)}
+.nb[hidden]{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="wm"><b>CodeCraft</b><span>کۆدکرافت</span></div>
+  <div class="stamp">تایبەت<br>بۆ تۆ</div>
+  <div class="title">پەتە سوورەکەی چارەنووس 🧵❤️</div>
+  <div class="sub">پەتە سوورەکە لە «من»ەوە ڕابکێشە و بیگەیەنە بە «تۆ»</div>
+
+  <svg class="flower" viewBox="0 0 100 170" fill="none" stroke="#8a6a70" stroke-width="2" stroke-linecap="round"><path d="M50 160C52 120 48 90 50 55"/><path d="M50 55C30 55 25 30 42 22C50 18 58 22 60 30C70 22 85 32 78 46C72 56 60 58 50 55Z"/><path d="M50 120C70 110 85 100 92 88C80 98 62 104 50 108"/><path d="M50 135C35 128 20 126 8 130C22 140 38 140 50 140"/></svg>
+
+  <div class="note" id="noteYou"><b>تۆ</b><small>مالی دڵم</small></div>
+  <div class="note" id="noteMe"><b>من</b><small>چاوەڕێتم..</small></div>
+
+  <svg id="svg"><line id="guide" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-dasharray="5 5"/><path id="thread" fill="none" stroke="#a3123c" stroke-width="5" stroke-linecap="round"/><path id="stitch" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/></svg>
+  <div id="ring"></div>
+  <div class="anchor" id="aYou"></div>
+  <div class="anchor" id="aMe"></div>
+  <div id="mid"><span>خۆشمدەوێیت</span> <i>♥</i></div>
+  <div id="handle">♥</div>
+  <div id="hlabel">ڕابیکێشە ✨</div>
+
+  <div id="toast"></div>
+  <button id="pause" aria-label="pause">❚❚</button>
+
+  <div id="veil"></div>
+  <div id="letter">
+    <div class="lhead"><span>تایبەت بە دڵی تۆ... 💌✨</span><div><button class="ib" id="help">؟</button><button class="ib" id="close">×</button></div></div>
+
+    <div class="page on" data-i="0">
+      <div class="pic"><img src="hug.gif" alt=""></div>
+      <h2 class="pg-title">تۆ ئارامیی ڕۆحی منی 🌙🤍</h2>
+      <p class="pg-body">لە ناو بێدەنگیی ئەم جیهانەدا، ناوی تۆ تەنها وشەیەکە کە دڵم بە بیستنی دەگەشێتەوە 🕊️✨. چاوەکانت وەک ئاسمانێکی ساماڵن؛ هەر کاتێک تێیان دەڕوانم، هەموو ماندووبوونێکم دەتوێتەوە و گیانم ئۆقرە دەگرێت 🥹🌸.</p>
+      <div class="pg-hl">تۆ جوانترین قەدەری ناو تەمەنی منی 💖</div>
+      <p class="pg-body">پێکەنینت تیشکی خۆرە بۆ ڕۆژە ساردەکانم و بوونت گەورەترین نیعمەتی ژیانمە 🌷🌙</p>
+    </div>
+
+    <div class="page" data-i="1">
+      <div class="pic"><img src="kiss.gif" alt=""></div>
+      <h2 class="pg-title">بارانی شیرینی دڵمی 🌧️✨</h2>
+      <p class="pg-body">کاتێک دەستەکانت دەگرم، هەست دەکەم کات دەوەستێت و تەنها هەناسەی ئێمە دەمێنێتەوە 🤍🌊. تۆ وەک نمەی بارانیت بۆ خاکێکی تینووی عەشق، وەک ئاوازێکی ئارامیت کە لە قوولایی دڵمدا دەژنرێت 🎶🌹.</p>
+      <div class="pg-hl">لە نێوان هەموو کەسدا، دڵم تەنها تۆی هەڵبژارد ❤️</div>
+      <p class="pg-body">هەر هەنگاوێکم بە یادی زەردەخەنە شیرینەکانتەوە پڕ دەبێت لە هیوا و جوانی 🥰🌙</p>
+    </div>
+
+    <div class="page" data-i="2">
+      <div class="pic"><img src="" alt="heart.gif"></div>
+      <h2 class="pg-title">تاقانەی هەموو تەمەنمی 🌹💌</h2>
+      <p class="pg-body">هیچ وشەیەک ناتوانێت قوولایی ئەو خۆشەویستییە دەرببڕێت کە لە ناخمدا بۆ تۆ هەڵمگرتووە 🥹✨. تۆ ئەو ڕووناکییەیت کە تاریکترین شەوەکانمی کردووە بە بەیانییەکی پڕ لە گوڵ و بۆنی عەشق 🌸🤍.</p>
+      <div class="pg-hl">تاهەتایە هەر تۆ تاقانەی دڵی منیت 💍❤️</div>
+      <p class="pg-body">لە هەر سووچێکی ئەم دونیایەدا بم، ڕۆحم هەمیشە بەرەو لای تۆ دەفڕێت 🕊️🌷</p>
+    </div>
+
+    <div class="nav">
+      <button class="nb" id="next">دواتر ›</button>
+      <button class="nb" id="again" hidden>دووبارە ↻</button>
+      <span class="cnt" id="cnt"></span>
+      <button class="nb" id="prev">› پێشتر</button>
+    </div>
+  </div>
+  <div id="hearts"></div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), app=$('#app');
+const MSG=[
+ 'پەتە سوورەکە بگرە و بیبە بۆ لای «تۆ»... ✨',
+ 'بەردەوام بە، بیگەیەنە بە ئەڵقەکەی «تۆ»... 🧵',
+ 'ئافەرین! ئێستا بەری بدە با گرێ بدرێن... 🤍',
+ 'پەتە سوورەکە گرێدرا <i>♥</i> — نامەکان دەکرێنەوە 💌'
+];
+const toast=$('#toast'), setMsg=i=>{ if(toast.dataset.i!=i){toast.dataset.i=i;toast.innerHTML=MSG[i];} };
+const handle=$('#handle'),hlabel=$('#hlabel'),mid=$('#mid'),ring=$('#ring'),
+ aMe=$('#aMe'),aYou=$('#aYou'),thread=$('#thread'),stitch=$('#stitch'),guide=$('#guide');
+let A,B,P,done=false,drag=false,paused=false;
+
+function layout(){
+  const r=app.getBoundingClientRect(), n=e=>{const b=e.getBoundingClientRect();return {x:b.left-r.left,y:b.top-r.top,w:b.width,h:b.height}};
+  const me=n($('#noteMe')), you=n($('#noteYou'));
+  A={x:me.x+me.w*.75,y:me.y+me.h+4};      // start (من)
+  B={x:you.x+you.w*.55,y:you.y+you.h+4};  // target (تۆ)
+  aMe.style.left=A.x+'px';aMe.style.top=A.y+'px';
+  aYou.style.left=B.x+'px';aYou.style.top=B.y+'px';
+  ring.style.left=B.x+'px';ring.style.top=B.y+'px';
+  guide.setAttribute('x1',A.x);guide.setAttribute('y1',A.y);guide.setAttribute('x2',B.x);guide.setAttribute('y2',B.y);
+  P=done?{...B}:{x:A.x-70,y:A.y+100};
+  draw();
+}
+function draw(){
+  let d;
+  if(done){ d=`M${A.x} ${A.y} L${B.x} ${B.y}`; }
+  else{
+    const mx=(A.x+P.x)/2, my=(A.y+P.y)/2+Math.min(60,Math.hypot(P.x-A.x,P.y-A.y)*.25);
+    d=`M${A.x} ${A.y} Q${mx} ${my} ${P.x} ${P.y}`;
+  }
+  thread.setAttribute('d',d);stitch.setAttribute('d',d);
+  handle.style.left=P.x+'px';handle.style.top=P.y+'px';
+  hlabel.style.left=P.x+'px';hlabel.style.top=(P.y+34)+'px';
+  hlabel.style.display=done||drag?'none':'block';
+  handle.style.display=done?'none':'flex';
+}
+function prog(){const t=Math.hypot(B.x-A.x,B.y-A.y);return 1-Math.hypot(P.x-B.x,P.y-B.y)/t}
+function move(e){
+  if(!drag||done)return;
+  const r=app.getBoundingClientRect();
+  P={x:Math.max(10,Math.min(r.width-10,e.clientX-r.left)),y:Math.max(10,Math.min(r.height-10,e.clientY-r.top))};
+  const p=prog(); setMsg(p<.35?0:(p<.8?1:2));
+  ring.classList.toggle('hot',Math.hypot(P.x-B.x,P.y-B.y)<45);
+  draw();
+}
+function up(){
+  if(!drag)return; drag=false;
+  if(Math.hypot(P.x-B.x,P.y-B.y)<45){
+    done=true;P={...B};setMsg(3);draw();
+    mid.style.left=(A.x+B.x)/2+'px';mid.style.top=(A.y+B.y)/2+'px';mid.style.opacity=1;
+    burst(14);setTimeout(openLetter,1800);
+  }else{P={x:A.x-70,y:A.y+100};setMsg(0);ring.classList.remove('hot');draw();}
+}
+handle.addEventListener('pointerdown',e=>{drag=true;handle.setPointerCapture(e.pointerId);e.preventDefault()});
+addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+addEventListener('resize',layout);
+
+/* hearts */
+const hz=$('#hearts'), COL=['#7d1233','#b02a4f','#e7a5b5','#ffffff','#c94a68'];
+function heart(){
+  if(paused)return;
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const w=10+Math.random()*18;s.setAttribute('viewBox','0 0 24 22');s.setAttribute('width',w);s.setAttribute('height',w*.92);
+  s.innerHTML='<path d="M12 21C-6 8 4-2 12 6 20-2 30 8 12 21Z" fill="'+COL[Math.random()*COL.length|0]+'" opacity=".75"/>';
+  s.classList.add('hrt');s.style.left=Math.random()*100+'%';
+  s.style.setProperty('--r',(Math.random()*360-180)+'deg');
+  s.style.animationDuration=(4+Math.random()*4)+'s';
+  hz.appendChild(s);setTimeout(()=>s.remove(),9000);
+}
+function burst(n){for(let i=0;i<n;i++)setTimeout(heart,i*90)}
+let hv=setInterval(()=>{if($('#letter').classList.contains('on'))heart()},380);
+$('#pause').onclick=function(){paused=!paused;this.textContent=paused?'▶':'❚❚';hz.style.display=paused?'none':'block'};
+
+/* letter */
+const L=$('#letter'),V=$('#veil'),pages=[...document.querySelectorAll('.page')];
+let cur=0;
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function show(i){
+  cur=i;pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  $('#cnt').textContent=ar(i+1)+' / '+ar(pages.length);
+  $('#prev').hidden=i===0;
+  const last=i===pages.length-1;$('#next').hidden=last;$('#again').hidden=!last;
+}
+function openLetter(){show(0);L.classList.add('on');V.classList.add('on');burst(10)}
+function closeLetter(){L.classList.remove('on');V.classList.remove('on')}
+$('#next').onclick=()=>{show(Math.min(cur+1,2));burst(6)};
+$('#prev').onclick=()=>show(Math.max(cur-1,0));
+$('#again').onclick=()=>{show(0);burst(6)};
+$('#close').onclick=closeLetter;
+V.onclick=closeLetter;
+
+setMsg(0);
+document.fonts&&document.fonts.ready.then(layout);layout();
+})();
+</script>
+</body>
+</html>
